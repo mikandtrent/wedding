@@ -418,18 +418,14 @@
         <form id="rsvp-form" novalidate>
 
             <div class="field">
-                <label for="contact-name">Your name</label>
+                <label for="contact-name">Your name <span class="hint" style="display:inline;">(Guest 1)</span></label>
                 <input type="text" id="contact-name" name="contact-name" required autocomplete="name">
             </div>
 
             <div class="field">
-                <label>Who's joining you? <span class="hint" style="display:inline;">(everyone attending, including yourself)</span></label>
-                <div class="guest-rows" id="guest-rows">
-                    <div class="guest-row">
-                        <input type="text" class="guest-name" placeholder="Full name" required>
-                    </div>
-                </div>
-                <button type="button" class="add-guest" id="add-guest">+ Add another guest</button>
+                <label>Anyone else joining you? <span class="hint" style="display:inline;">(optional)</span></label>
+                <div class="guest-rows" id="guest-rows"></div>
+                <button type="button" class="add-guest" id="add-guest">+ Add a guest</button>
             </div>
 
             <div class="field">

@@ -93,31 +93,44 @@ document.addEventListener("keydown", e => {
    --------------------------------------------------------------------- */
 const guestRows = document.getElementById("guest-rows");
 const addGuestBtn = document.getElementById("add-guest");
+// The contact name is always Guest 1; these rows are the additional
+// guests, numbered from Guest 2. MAX_GUESTS counts the whole party.
 const MAX_GUESTS = 8;
 
 function makeGuestRow() {
     const row = document.createElement("div");
     row.className = "guest-row";
     row.innerHTML = `
-        <input type="text" class="guest-name" placeholder="Full name">
-        <button type="button" class="remove-guest" aria-label="Remove guest">&times;</button>
+        <input type="text" class="guest-name">
+        <button type="button" class="remove-guest">&times;</button>
     `;
     row.querySelector(".remove-guest").addEventListener("click", () => {
         row.remove();
-        updateAddGuestVisibility();
+        updateGuestRows();
     });
     return row;
 }
 
-function updateAddGuestVisibility() {
-    const count = guestRows.querySelectorAll(".guest-row").length;
-    addGuestBtn.style.display = count >= MAX_GUESTS ? "none" : "inline-block";
+// Renumber rows (so removing Guest 3 of 4 leaves 2, 3 — not 2, 4) and
+// hide the add button once the party is full.
+function updateGuestRows() {
+    const rows = guestRows.querySelectorAll(".guest-row");
+    rows.forEach((row, i) => {
+        const label = `Guest ${i + 2}`;
+        const input = row.querySelector(".guest-name");
+        input.placeholder = `${label} — full name`;
+        input.setAttribute("aria-label", `${label} full name`);
+        row.querySelector(".remove-guest").setAttribute("aria-label", `Remove ${label}`);
+    });
+    addGuestBtn.style.display = rows.length + 1 >= MAX_GUESTS ? "none" : "inline-block";
 }
 
 addGuestBtn.addEventListener("click", () => {
-    if (guestRows.querySelectorAll(".guest-row").length >= MAX_GUESTS) return;
-    guestRows.appendChild(makeGuestRow());
-    updateAddGuestVisibility();
+    if (guestRows.querySelectorAll(".guest-row").length + 1 >= MAX_GUESTS) return;
+    const row = makeGuestRow();
+    guestRows.appendChild(row);
+    updateGuestRows();
+    row.querySelector(".guest-name").focus();
 });
 
 /* ---------------------------------------------------------------------
@@ -155,15 +168,18 @@ rsvpForm.addEventListener("submit", async e => {
 
     const contactName = document.getElementById("contact-name").value.trim();
     const attendingInput = rsvpForm.querySelector('input[name="attending"]:checked');
-    const guestNames = Array.from(document.querySelectorAll(".guest-name"))
+    const extraGuests = Array.from(document.querySelectorAll(".guest-name"))
         .map(input => input.value.trim())
         .filter(Boolean);
     const email = document.getElementById("rsvp-email").value.trim();
 
-    if (!contactName || !attendingInput || guestNames.length === 0 || !email) {
-        setStatus("Please fill in your name, at least one guest, whether you're attending, and your email.", "error");
+    if (!contactName || !attendingInput || !email) {
+        setStatus("Please fill in your name, whether you're attending, and your email.", "error");
         return;
     }
+
+    // Guest 1 is the person filling in the form; blank extra rows are ignored.
+    const guestNames = [contactName, ...extraGuests];
 
     if (RSVP_ENDPOINT.startsWith("REPLACE_WITH")) {
         setStatus("RSVP form isn't connected yet — see SETUP-GUIDE.md to finish wiring it up.", "error");
@@ -198,8 +214,8 @@ rsvpForm.addEventListener("submit", async e => {
 
         setStatus("Thank you! Your RSVP has been recorded.", "success");
         rsvpForm.reset();
-        guestRows.querySelectorAll(".guest-row").forEach((row, i) => { if (i > 0) row.remove(); });
-        updateAddGuestVisibility();
+        guestRows.replaceChildren();
+        updateGuestRows();
     } catch (err) {
         console.error("RSVP submission failed:", err);
         setStatus("Something went wrong sending your RSVP — please try again, or email us directly.", "error");
