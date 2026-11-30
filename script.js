@@ -139,7 +139,7 @@ addGuestBtn.addEventListener("click", () => {
 
    Full walkthrough with screenshots-worth of detail: SETUP-GUIDE.md
 */
-const RSVP_ENDPOINT = "REPLACE_WITH_YOUR_WEB_APP_URL"; // TODO
+const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbw7rnFRjsGZa3I2qoYbUP-VdEOWK9yoUiF-2U15gu3VgegLY0V-K5utgPjHMJ4CNRsg/exec";
 
 const rsvpForm = document.getElementById("rsvp-form");
 const formStatus = document.getElementById("form-status");
