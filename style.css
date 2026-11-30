@@ -830,6 +830,7 @@ section{
     font-weight:500;
 }
 .add-guest:hover{ text-decoration:underline; }
+.guest-rows:empty + .add-guest{ margin-top:0; }
 
 .radio-group{ display:flex; gap:14px; flex-wrap:wrap; }
 .radio-pill{
