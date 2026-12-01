@@ -1192,7 +1192,7 @@ footer p{ font-size:.93rem; }
 .payid-row dt{
     margin:0 0 4px;
     font-family:var(--font-body);
-    font-size:1.5rem;
+    font-size:.9rem;
     letter-spacing:.14em;
     text-transform:uppercase;
     color:var(--palm);
