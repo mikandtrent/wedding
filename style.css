@@ -1202,7 +1202,7 @@ footer p{ font-size:.93rem; }
 }
 .payid-value{
     font-family:var(--font-display);
-    font-size:1.22rem;
+    font-size:2rem;
     color:var(--berry);
     overflow-wrap:anywhere;
 }
