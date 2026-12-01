@@ -5,7 +5,7 @@
 
 :root{
     /* ---- color tokens (re-derived from the hero photograph) ---- */
-    --parchment:   #F5EEDF;   /* page background — the pale ivory dusk sky */
+    --parchment:   #F1E5C1;   /* page background — the pale ivory dusk sky */
     --pearl:       #EAD9B7;   /* alt section/card background — warm vellum, lace */
     --old-rose:    #D68E96;   /* sunset coral — small accents */
     --carmine:     #7A2A22;   /* primary call-to-action — antiqued oxblood / wax seal */
@@ -15,6 +15,7 @@
     --turf:        #33452F;   /* botanical line-art, dividers — hillside forest */
     --palm:        #7C8362;   /* botanical secondary, muted sage */
     --gold:        #D9BC7A;   /* hairline, foil border, dots — antique gilt */
+    --blue:        #4F508D;
 
     --ink:         #241A13;   /* body text — warm walnut near-black */
     --ink-soft:    #5C4C3E;   /* secondary text */
@@ -814,6 +815,7 @@ section{
 .field input:focus, .field textarea:focus{ border-color:var(--carmine); }
 .field textarea{ resize:vertical; min-height:88px; }
 
+.guest-rows:not(:empty){ margin-top:10px; }
 .guest-rows{ display:flex; flex-direction:column; gap:10px; }
 .guest-row{ display:flex; gap:8px; }
 .guest-row input{ flex:1; }
@@ -1069,9 +1071,11 @@ footer .fh1{
 /* ---- 3. FAQ ---- */
 #faq .inner{ max-width:780px; }
 
-#faq{ color:var(--ink); }
+#faq{ color:var(--ink); background:
+        radial-gradient(120% 140% at 90% -15%, rgba(124,131,98,.16), transparent 55%),
+        linear-gradient(155deg, var(--blue) 0%, var(--grape) 195%); }
 #faq .eyebrow{ color:var(--turf); }
-#faq h2{ color:var(--berry); }
+#faq h2{ color:var(--gold); }
 #faq .section-head{ margin-bottom:40px; }
 
 .faq-list{ display:flex; flex-direction:column; gap:12px; }
@@ -1188,7 +1192,7 @@ footer p{ font-size:.93rem; }
 .payid-row dt{
     margin:0 0 4px;
     font-family:var(--font-body);
-    font-size:.9rem;
+    font-size:1.5rem;
     letter-spacing:.14em;
     text-transform:uppercase;
     color:var(--palm);
