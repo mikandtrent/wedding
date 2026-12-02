@@ -1209,8 +1209,6 @@ footer p{ font-size:.93rem; }
     font-size:2rem;
     color:var(--berry);
     overflow-wrap:anywhere;
-    font-variant-numeric:lining-nums; 
-    white-space:nowrap; 
 }
 
 .payid-copy{
@@ -1244,5 +1242,4 @@ footer p{ font-size:.93rem; }
 @media (max-width:560px){
     .payid-panel{ padding:22px 20px; }
     .payid-value{ font-size:1.9rem; }
-    .payid-value{ font-variant-numeric:lining-nums; white-space:nowrap; }
 }
